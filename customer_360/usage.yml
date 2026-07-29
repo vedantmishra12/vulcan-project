@@ -1,0 +1,17 @@
+good_for:
+  - title: Example use case
+    details: Describe who should use this product and why
+
+not_for:
+  - title: Example anti-pattern
+    details: Describe when this product is the wrong choice
+
+caveats:
+  - title: Example caveat
+    details: Data freshness, exclusions, or coverage limits
+    severity: medium
+
+references:
+  - title: Documentation
+    url: https://example.com/documentation
+    type: doc

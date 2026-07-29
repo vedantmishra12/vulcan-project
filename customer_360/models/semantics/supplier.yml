@@ -1,0 +1,55 @@
+kind: semantic
+name: supplier
+depends_on: customer_360.supplier
+description: Supplier master data including contact details, account balance, and geographic reference
+
+dimensions:
+  - S_SUPPKEY
+  - S_NAME
+  - S_ADDRESS
+  - S_NATIONKEY
+  - S_PHONE
+  - S_ACCTBAL
+  - S_COMMENT
+
+measures:
+  - name: total_suppliers
+    type: count
+    expression: "{supplier.S_SUPPKEY}"
+    description: "Total number of suppliers"
+
+  - name: avg_account_balance
+    type: avg
+    expression: "{supplier.S_ACCTBAL}"
+    description: "Average supplier account balance"
+
+  - name: max_account_balance
+    type: max
+    expression: "{supplier.S_ACCTBAL}"
+    description: "Maximum supplier account balance"
+
+  - name: min_account_balance
+    type: min
+    expression: "{supplier.S_ACCTBAL}"
+    description: "Minimum supplier account balance"
+
+  - name: negative_balance_suppliers
+    type: count
+    expression: "{supplier.S_SUPPKEY}"
+    filters:
+      - "{supplier.S_ACCTBAL} < 0"
+    description: "Suppliers with negative account balance"
+
+segments:
+  - name: negative_balance_segment
+    expression: "{supplier.S_ACCTBAL} < 0"
+    description: "Suppliers with negative balance"
+
+  - name: high_balance_segment
+    expression: "{supplier.S_ACCTBAL} > 5000"
+    description: "Suppliers with high account balance"
+
+joins:
+  - name: geography
+    type: many_to_one
+    expression: "{supplier.S_NATIONKEY} = {geography.N_NATIONKEY}"

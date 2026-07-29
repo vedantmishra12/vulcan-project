@@ -1,0 +1,73 @@
+# ==============================================================================
+# Vulcan Data Product Configuration - Device Insight 360 (Snowflake)
+# ==============================================================================
+# Helps IT, support, and fleet ops teams reduce downtime and plan refreshes by
+# unifying device inventory, battery health, incidents, hardware specs, and
+# disk-failure risk from SOLUTION.TELEMETRY into one analytics product.
+# ==============================================================================
+
+display_name: Customer 360
+discoverable: true
+version: 0.1.1
+alignment: source_aligned
+domain: Retail Manufacture
+tags:
+  - snowflake
+  - solution
+terms:
+  - glossary.data_product
+  - glossary.device_dimension
+  - glossary.battery_health
+  - glossary.device_issue
+
+name: customer_360
+tenant: development
+description: >-
+  Device Insight 360 gives IT, support, and fleet operations a single view of
+  managed devices—inventory, battery health, hardware and OS coverage, open
+  incidents, and disk-failure risk—so teams can cut downtime, resolve issues
+  faster, and plan refreshes before failures occur.
+
+# --- Gateway Connection -------------------------------------------------------
+# Direct Snowflake connection for local dev — export SNOWFLAKE_* env vars
+# before running vulcan. For DataOS deployment, use the depot block below.
+gateways:
+  default:
+    # connection:
+    #   type: snowflake
+    #   account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+    #   user: "{{ env_var('SNOWFLAKE_USER') }}"
+    #   password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+    #   role: "{{ env_var('SNOWFLAKE_ROLE') }}"
+    #   warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE') }}"
+    #   database: "{{ env_var('SNOWFLAKE_DATABASE') }}"
+    #   authenticator: "{{ env_var('SNOWFLAKE_AUTHENTICATOR', 'snowflake') }}"
+    #   concurrent_tasks: 2
+    connection:
+      type: depot
+      address: dataos://snowflakelearningdepot
+
+    # state_connection:
+    #   type: duckdb
+    #   database: ./.state.db
+
+default_gateway: default
+
+# --- Model Defaults -----------------------------------------------------------
+model_defaults:
+  dialect: snowflake
+  owner: vedantmishratmdcio
+  start: '2025-01-01'
+  cron: '@daily'
+
+# --- Notifications ------------------------------------------------------------
+
+# --- Users & Access Control ---------------------------------------------------
+users:
+  - username: vedantmishratmdcio
+    email: vedant.mishra@tmdc.io
+    type: OWNER
+
+ignore_patterns:
+  - "*-deploy.yaml"
+ 

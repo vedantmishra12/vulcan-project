@@ -1,0 +1,22 @@
+kind: dq
+name: partsupp_dq
+depends_on: customer_360.partsupp
+
+rules:
+
+  - missing_count(ps_partkey) = 0:
+      name: no_missing_partkey
+      dimension: completeness
+      description: Part key must not be null
+
+  - missing_count(ps_suppkey) = 0:
+      name: no_missing_suppkey
+      dimension: completeness
+      description: Supplier key must not be null
+
+  - duplicate_count(ps_partkey, ps_suppkey) = 0:
+      name: unique_partsupplier_combination
+      dimension: uniqueness
+      description: Combination of partkey and suppkey must be unique
+
+  

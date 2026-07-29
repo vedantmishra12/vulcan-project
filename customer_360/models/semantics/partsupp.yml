@@ -1,0 +1,55 @@
+kind: semantic
+name: partsupp
+depends_on: customer_360.partsupp
+description: Mapping between parts and suppliers including available quantity and supply cost details
+
+dimensions:
+  - PS_PARTKEY
+  - PS_SUPPKEY
+  - PS_AVAILQTY
+  - PS_SUPPLYCOST
+  - PS_COMMENT
+
+measures:
+  - name: total_records
+    type: count
+    expression: "{partsupp.PS_PARTKEY}"
+    description: "Total number of part-supplier records"
+
+  - name: total_available_quantity
+    type: sum
+    expression: "{partsupp.PS_AVAILQTY}"
+    description: "Total available quantity across all suppliers"
+
+  - name: avg_supply_cost
+    type: avg
+    expression: "{partsupp.PS_SUPPLYCOST}"
+    description: "Average supply cost per part"
+
+  - name: max_supply_cost
+    type: max
+    expression: "{partsupp.PS_SUPPLYCOST}"
+    description: "Maximum supply cost"
+
+  - name: min_supply_cost
+    type: min
+    expression: "{partsupp.PS_SUPPLYCOST}"
+    description: "Minimum supply cost"
+
+segments:
+  - name: high_cost_supply
+    expression: "{partsupp.PS_SUPPLYCOST} > 500"
+    description: "Supplies with high cost"
+
+  - name: low_stock
+    expression: "{partsupp.PS_AVAILQTY} < 100"
+    description: "Parts with low available quantity"
+
+joins:
+  - name: part
+    type: many_to_one
+    expression: "{partsupp.PS_PARTKEY} = {part.P_PARTKEY}"
+
+  - name: supplier
+    type: many_to_one
+    expression: "{partsupp.PS_SUPPKEY} = {supplier.S_SUPPKEY}"

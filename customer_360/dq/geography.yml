@@ -1,0 +1,29 @@
+kind: dq
+name: geography_dq
+depends_on: customer_360.geography
+
+rules:
+  - missing_count(n_nationkey) = 0:
+      name: no_missing_nationkey
+      dimension: completeness
+      description: Nation key must not be null
+
+  - duplicate_count(n_nationkey) = 0:
+      name: unique_nationkey
+      dimension: uniqueness
+      description: Nation key must be unique
+
+  - missing_count(n_name) = 0:
+      name: no_missing_nation_name
+      dimension: completeness
+      description: Nation name must not be null
+
+  - missing_count(r_regionkey) = 0:
+      name: no_missing_regionkey
+      dimension: completeness
+      description: Region key must not be null
+
+  - missing_count(r_name) = 0:
+      name: no_missing_region_name
+      dimension: completeness
+      description: Region name must not be null

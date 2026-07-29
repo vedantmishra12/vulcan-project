@@ -1,0 +1,31 @@
+kind: dq
+name: supplier_dq
+depends_on: customer_360.supplier
+
+rules:
+
+  - missing_count(s_suppkey) = 0:
+      name: no_missing_supplierkey
+      dimension: completeness
+      description: Supplier key must not be null
+
+  - duplicate_count(s_suppkey) = 0:
+      name: unique_supplierkey
+      dimension: uniqueness
+      description: Supplier key must be unique
+
+ 
+  - missing_count(s_name) = 0:
+      name: no_missing_supplier_name
+      dimension: completeness
+      description: Supplier name must not be null
+
+  - missing_count(s_nationkey) = 0:
+      name: no_missing_nationkey
+      dimension: completeness
+      description: Nation key must not be null
+
+  - missing_count(s_phone) = 0:
+      name: no_missing_phone
+      dimension: completeness
+      description: Supplier phone must not be null

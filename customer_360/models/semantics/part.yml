@@ -1,0 +1,46 @@
+kind: semantic
+name: part
+depends_on: customer_360.part
+description: Product master data including brand, manufacturer, size, type, and pricing details
+
+dimensions:
+  - P_PARTKEY
+  - P_NAME
+  - P_MFGR
+  - P_BRAND
+  - P_TYPE
+  - P_SIZE
+  - P_CONTAINER
+  - P_RETAILPRICE
+  - P_COMMENT
+
+measures:
+  - name: total_parts
+    type: count
+    expression: "{part.P_PARTKEY}"
+    description: "Total number of products"
+
+  - name: avg_retail_price
+    type: avg
+    expression: "{part.P_RETAILPRICE}"
+    description: "Average retail price of products"
+
+  - name: max_retail_price
+    type: max
+    expression: "{part.P_RETAILPRICE}"
+    description: "Maximum retail price"
+
+  - name: min_retail_price
+    type: min
+    expression: "{part.P_RETAILPRICE}"
+    description: "Minimum retail price"
+
+segments:
+  - name: high_price_products
+    expression: "{part.P_RETAILPRICE} > 1000"
+    description: "Products with high retail price"
+
+  - name: medium_size_products
+    expression: "{part.P_SIZE} BETWEEN 10 AND 30"
+    description: "Products with medium size range"
+

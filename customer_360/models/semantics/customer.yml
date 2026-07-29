@@ -1,0 +1,56 @@
+kind: semantic
+name: customer
+depends_on: customer_360.customer
+description: Customer master data including demographic, contact, and financial attributes
+
+dimensions:
+  - C_CUSTKEY
+  - C_NAME
+  - C_ADDRESS
+  - C_NATIONKEY
+  - C_PHONE
+  - C_MKTSEGMENT
+  - C_COMMENT
+  - C_ACCTBAL
+
+measures:
+  - name: total_customers
+    type: count
+    expression: "{customer.C_CUSTKEY}"
+    description: "Total number of customers"
+
+  - name: avg_account_balance
+    type: avg
+    expression: "{customer.C_ACCTBAL}"
+    description: "Average account balance per customer"
+
+  - name: max_account_balance
+    type: max
+    expression: "{customer.C_ACCTBAL}"
+    description: "Maximum customer account balance"
+
+  - name: min_account_balance
+    type: min
+    expression: "{customer.C_ACCTBAL}"
+    description: "Minimum customer account balance"
+
+  - name: high_value_customers
+    type: count
+    expression: "{customer.C_CUSTKEY}"
+    filters:
+      - "{customer.C_ACCTBAL} > 5000"
+    description: "Customers with account balance greater than 5000"
+
+segments:
+  - name: high_value_segment
+    expression: "{customer.C_ACCTBAL} > 5000"
+    description: "Customers with high account balance"
+
+  - name: low_value_segment
+    expression: "{customer.C_ACCTBAL} < 0"
+    description: "Customers with negative account balance"
+
+joins:
+  - name: geography
+    type: many_to_one
+    expression: "{customer.C_NATIONKEY} = {geography.N_NATIONKEY}"

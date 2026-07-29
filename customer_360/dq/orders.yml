@@ -1,0 +1,24 @@
+kind: dq
+name: orders_dq
+depends_on: customer_360.orders
+
+rules:
+  - missing_count(o_orderkey) = 0:
+      name: no_missing_orderkey
+      dimension: completeness
+      description: Order key must not be null
+
+  - duplicate_count(o_orderkey) = 0:
+      name: unique_orderkey
+      dimension: uniqueness
+      description: Order key must be unique
+
+  - missing_count(o_custkey) = 0:
+      name: no_missing_customerkey
+      dimension: completeness
+      description: Customer key must not be null
+
+  - missing_count(o_orderdate) = 0:
+      name: no_missing_orderdate
+      dimension: completeness
+      description: Order date must not be null

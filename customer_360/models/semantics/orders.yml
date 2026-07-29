@@ -1,0 +1,59 @@
+kind: semantic
+name: orders
+depends_on: customer_360.orders
+description: Orders data capturing customer purchases, pricing, status, and priority information
+
+dimensions:
+  - O_ORDERKEY
+  - O_CUSTKEY
+  - O_ORDERSTATUS
+  - O_TOTALPRICE
+  - O_ORDERDATE
+  - O_ORDERPRIORITY
+  - O_CLERK
+  - O_SHIPPRIORITY
+  - O_COMMENT
+
+measures:
+  - name: total_orders
+    type: count
+    expression: "{orders.O_ORDERKEY}"
+    description: "Total number of orders"
+
+  - name: total_revenue
+    type: sum
+    expression: "{orders.O_TOTALPRICE}"
+    description: "Total revenue from all orders"
+
+  - name: avg_order_value
+    type: avg
+    expression: "{orders.O_TOTALPRICE}"
+    description: "Average order value"
+
+  - name: max_order_value
+    type: max
+    expression: "{orders.O_TOTALPRICE}"
+    description: "Maximum order value"
+
+  - name: min_order_value
+    type: min
+    expression: "{orders.O_TOTALPRICE}"
+    description: "Minimum order value"
+
+segments:
+  - name: high_value_orders
+    expression: "{orders.O_TOTALPRICE} > 10000"
+    description: "Orders with high total price"
+
+  - name: completed_orders
+    expression: "{orders.O_ORDERSTATUS} = 'F'"
+    description: "Completed orders"
+
+  - name: high_priority_orders
+    expression: "{orders.O_ORDERPRIORITY} = '1-URGENT'"
+    description: "High priority orders"
+
+joins:
+  - name: customer
+    type: many_to_one
+    expression: "{orders.O_CUSTKEY} = {customer.C_CUSTKEY}"

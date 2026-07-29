@@ -1,0 +1,39 @@
+kind: dq
+name: part_dq
+depends_on: customer_360.part
+
+rules:
+  - missing_count(p_partkey) = 0:
+      name: no_missing_partkey
+      dimension: completeness
+      description: Part key must not be null
+
+  - duplicate_count(p_partkey) = 0:
+      name: unique_partkey
+      dimension: uniqueness
+      description: Part key must be unique
+
+  - missing_count(p_name) = 0:
+      name: no_missing_part_name
+      dimension: completeness
+      description: Part name must not be null
+
+  - missing_count(p_mfgr) = 0:
+      name: no_missing_manufacturer
+      dimension: completeness
+      description: Manufacturer must not be null
+
+  - missing_count(p_brand) = 0:
+      name: no_missing_brand
+      dimension: completeness
+      description: Brand must not be null
+
+  - missing_count(p_type) = 0:
+      name: no_missing_type
+      dimension: completeness
+      description: Product type must not be null
+
+  - missing_count(p_container) = 0:
+      name: no_missing_container
+      dimension: completeness
+      description: Container type must not be null

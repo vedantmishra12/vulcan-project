@@ -1,0 +1,29 @@
+kind: dq
+name: lineitem_dq
+depends_on: customer_360.lineitem
+
+rules:
+  - missing_count(l_orderkey) = 0:
+      name: no_missing_orderkey
+      dimension: completeness
+      description: Order key must not be null
+
+  - missing_count(l_linenumber) = 0:
+      name: no_missing_linenumber
+      dimension: completeness
+      description: Line number must not be null
+
+  - duplicate_count(l_orderkey, l_linenumber) = 0:
+      name: unique_lineitem_grain
+      dimension: uniqueness
+      description: Combination of orderkey and linenumber must be unique
+
+  - missing_count(l_partkey) = 0:
+      name: no_missing_partkey
+      dimension: completeness
+      description: Part key must not be null
+
+  - missing_count(l_suppkey) = 0:
+      name: no_missing_suppkey
+      dimension: completeness
+      description: Supplier key must not be null

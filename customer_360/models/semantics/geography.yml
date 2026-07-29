@@ -1,0 +1,31 @@
+kind: semantic
+name: geography
+depends_on: customer_360.geography
+description: Geography dimension combining nation and region details
+
+dimensions:
+  - N_NATIONKEY
+  - N_NAME
+  - R_REGIONKEY
+  - R_NAME
+
+measures:
+  - name: total_nations
+    type: count
+    expression: "{geography.N_NATIONKEY}"
+    description: "Total number of nations"
+
+  - name: total_regions
+    type: count_distinct
+    expression: "{geography.R_REGIONKEY}"
+    description: "Total number of regions"
+
+segments:
+  - name: europe_region
+    expression: "{geography.R_NAME} = 'EUROPE'"
+    description: "Records belonging to Europe region"
+
+  - name: asia_region
+    expression: "{geography.R_NAME} = 'ASIA'"
+    description: "Records belonging to Asia region"
+

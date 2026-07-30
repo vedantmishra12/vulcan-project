@@ -1,7 +1,7 @@
 # External (source) tables for TPCH / Customer 360 models
 # Names/columns aligned with Snowflake models
 
-- name: '"snowflakelearningdepot"."raw"."customer" '
+- name: RAW.CUSTOMER
   description: Customer master data including demographic, account balance, and geographic linkage.
   columns:
     c_custkey: INTEGER
@@ -9,14 +9,14 @@
     c_address: VARCHAR
     c_nationkey: INTEGER
     c_phone: VARCHAR
-    c_acctbal: DOUBLE
+    c_acctbal: DOUBLE₹
     c_mktsegment: VARCHAR
     c_comment: VARCHAR
   grain:
     - c_custkey
 
 
-- name: '"snowflakelearningdepot"."raw"."orders"'
+- name: RAW.ORDERS
   description: Orders placed by customers including status, pricing, and order lifecycle dates.
   columns:
     o_orderkey: INTEGER
@@ -32,7 +32,7 @@
     - o_orderkey
 
 
-- name: '"snowflakelearningdepot"."raw"."lineitem"'
+- name: RAW.LINEITEM
   description: Line-level transaction details including quantity, pricing, discounts, and shipping information.
   columns:
     l_orderkey: INTEGER
@@ -56,7 +56,7 @@
     - l_linenumber
 
 
-- name: '"snowflakelearningdepot"."raw"."supplier"'
+- name: RAW.SUPPLIER
   description: Supplier master data including contact details, account balance, and geographic linkage.
   columns:
     s_suppkey: INTEGER
@@ -70,7 +70,7 @@
     - s_suppkey
 
 
-- name: '"snowflakelearningdepot"."raw"."part"'
+- name: RAW.PART
   description: Product catalog including specifications, brand, type, and pricing attributes.
   columns:
     p_partkey: INTEGER
@@ -86,7 +86,7 @@
     - p_partkey
 
 
-- name: '"snowflakelearningdepot"."raw"."partsupp"'
+- name: RAW.PARTSUPP
   description: Supplier-part relationship including supply cost and available quantity.
   columns:
     ps_partkey: INTEGER
@@ -99,7 +99,7 @@
     - ps_suppkey
 
 
-- name: '"snowflakelearningdepot"."raw"."nation"'
+- name: RAW.NATION
   description: Nation dimension containing country-level geographic details mapped to regions for hierarchical analysis.
   columns:
     n_nationkey: INTEGER
@@ -110,7 +110,7 @@
     - n_nationkey
 
 
-- name: '"snowflakelearningdepot"."raw"."region"'
+- name: RAW.REGION
   description: Region dimension representing high-level geographic grouping used for aggregating nations.
   columns:
     r_regionkey: INTEGER

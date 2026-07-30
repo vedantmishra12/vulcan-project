@@ -33,23 +33,23 @@ description: >-
 # before running vulcan. For DataOS deployment, use the depot block below.
 gateways:
   default:
-    connection:
-      type: snowflake
-      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
-      user: "{{ env_var('SNOWFLAKE_USER') }}"
-      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
-      role: "{{ env_var('SNOWFLAKE_ROLE') }}"
-      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE') }}"
-      database: "{{ env_var('SNOWFLAKE_DATABASE') }}"
-      authenticator: "{{ env_var('SNOWFLAKE_AUTHENTICATOR', 'snowflake') }}"
-      concurrent_tasks: 2
     # connection:
-    #   type: depot
-    #   address: dataos://snowflakelearningdepot
+    #   type: snowflake
+    #   account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+    #   user: "{{ env_var('SNOWFLAKE_USER') }}"
+    #   password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+    #   role: "{{ env_var('SNOWFLAKE_ROLE') }}"
+    #   warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE') }}"
+    #   database: "{{ env_var('SNOWFLAKE_DATABASE') }}"
+    #   authenticator: "{{ env_var('SNOWFLAKE_AUTHENTICATOR', 'snowflake') }}"
+    #   concurrent_tasks: 2
+    connection:
+      type: depot
+      address: dataos://snowflakelearningdepot
 
-    state_connection:
-      type: duckdb
-      database: ./.state.db
+    # state_connection:
+    #   type: duckdb
+    #   database: ./.state.db
 
 default_gateway: default
 

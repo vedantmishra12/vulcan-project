@@ -24,7 +24,9 @@ name: customer_360
 tenant: development
 description: >-
   customer 360 is a data product which is built on top of snowflake and vulcan
-  framework. 
+  framework. It integrates multiple datasets—including
+  customer, orders, line items, supplier, product, and geography—into 
+  a structured and analytics-ready format.
 
 # --- Gateway Connection -------------------------------------------------------
 # Direct Snowflake connection for local dev — export SNOWFLAKE_* env vars

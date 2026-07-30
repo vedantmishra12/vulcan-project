@@ -1,0 +1,120 @@
+# External (source) tables for TPCH / Customer 360 models
+# Names/columns aligned with Snowflake models
+
+- name: '"snowflakelearningdepot"."raw"."customer" '
+  description: Customer master data including demographic, account balance, and geographic linkage.
+  columns:
+    c_custkey: INTEGER
+    c_name: VARCHAR
+    c_address: VARCHAR
+    c_nationkey: INTEGER
+    c_phone: VARCHAR
+    c_acctbal: DOUBLE
+    c_mktsegment: VARCHAR
+    c_comment: VARCHAR
+  grain:
+    - c_custkey
+
+
+- name: '"snowflakelearningdepot"."raw"."orders"'
+  description: Orders placed by customers including status, pricing, and order lifecycle dates.
+  columns:
+    o_orderkey: INTEGER
+    o_custkey: INTEGER
+    o_orderstatus: VARCHAR
+    o_totalprice: DOUBLE
+    o_orderdate: DATE
+    o_orderpriority: VARCHAR
+    o_clerk: VARCHAR
+    o_shippriority: INTEGER
+    o_comment: VARCHAR
+  grain:
+    - o_orderkey
+
+
+- name: '"snowflakelearningdepot"."raw"."lineitem"'
+  description: Line-level transaction details including quantity, pricing, discounts, and shipping information.
+  columns:
+    l_orderkey: INTEGER
+    l_partkey: INTEGER
+    l_suppkey: INTEGER
+    l_linenumber: INTEGER
+    l_quantity: DOUBLE
+    l_extendedprice: DOUBLE
+    l_discount: DOUBLE
+    l_tax: DOUBLE
+    l_returnflag: VARCHAR
+    l_linestatus: VARCHAR
+    l_shipdate: DATE
+    l_commitdate: DATE
+    l_receiptdate: DATE
+    l_shipinstruct: VARCHAR
+    l_shipmode: VARCHAR
+    l_comment: VARCHAR
+  grain:
+    - l_orderkey
+    - l_linenumber
+
+
+- name: '"snowflakelearningdepot"."raw"."supplier"'
+  description: Supplier master data including contact details, account balance, and geographic linkage.
+  columns:
+    s_suppkey: INTEGER
+    s_name: VARCHAR
+    s_address: VARCHAR
+    s_nationkey: INTEGER
+    s_phone: VARCHAR
+    s_acctbal: DOUBLE
+    s_comment: VARCHAR
+  grain:
+    - s_suppkey
+
+
+- name: '"snowflakelearningdepot"."raw"."part"'
+  description: Product catalog including specifications, brand, type, and pricing attributes.
+  columns:
+    p_partkey: INTEGER
+    p_name: VARCHAR
+    p_mfgr: VARCHAR
+    p_brand: VARCHAR
+    p_type: VARCHAR
+    p_size: INTEGER
+    p_container: VARCHAR
+    p_retailprice: DOUBLE
+    p_comment: VARCHAR
+  grain:
+    - p_partkey
+
+
+- name: '"snowflakelearningdepot"."raw"."partsupp"'
+  description: Supplier-part relationship including supply cost and available quantity.
+  columns:
+    ps_partkey: INTEGER
+    ps_suppkey: INTEGER
+    ps_availqty: INTEGER
+    ps_supplycost: DOUBLE
+    ps_comment: VARCHAR
+  grain:
+    - ps_partkey
+    - ps_suppkey
+
+
+- name: '"snowflakelearningdepot"."raw"."nation"'
+  description: Nation dimension containing country-level geographic details mapped to regions for hierarchical analysis.
+  columns:
+    n_nationkey: INTEGER
+    n_name: VARCHAR
+    n_regionkey: INTEGER
+    n_comment: VARCHAR
+  grain:
+    - n_nationkey
+
+
+- name: '"snowflakelearningdepot"."raw"."region"'
+  description: Region dimension representing high-level geographic grouping used for aggregating nations.
+  columns:
+    r_regionkey: INTEGER
+    r_name: VARCHAR
+    r_comment: VARCHAR
+  grain:
+    - r_regionkey

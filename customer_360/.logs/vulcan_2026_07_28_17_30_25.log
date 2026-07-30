@@ -1,2 +1,0 @@
-2026-07-28 17:30:25,406 - MainThread - vulcan.core.prometheus - INFO - Core Prometheus collecting in-process only (pushgateway_url empty=True, start_pusher=True, tenant=default, data_product=DataOS, version=0.1.0) (__init__.py:17)
-2026-07-28 17:30:25,534 - MainThread - vulcan.core.soda3.runner - ERROR - [customer_360.customer] Invalid check "accepted_values(c_mktsegment) IN ('AUTOMOBILE', 'BUILDING', 'FURNITURE', 'MACHINERY', 'HOUSEHOLD')": token recognition error at: ''' (runner.py:116)

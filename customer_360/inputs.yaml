@@ -9,7 +9,7 @@
     c_address: VARCHAR
     c_nationkey: INTEGER
     c_phone: VARCHAR
-    c_acctbal: DOUBLE₹
+    c_acctbal: DOUBLE
     c_mktsegment: VARCHAR
     c_comment: VARCHAR
   grain:

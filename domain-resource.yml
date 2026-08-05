@@ -1,6 +1,6 @@
 version: v1alpha
 type: vulcan
-name: customer intelligence
+name: customer-intelligence
 tags:
   - retail
   - snowflake

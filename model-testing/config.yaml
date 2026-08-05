@@ -1,0 +1,74 @@
+name: "model-testing"
+display_name: "Human Friendly Name"
+tenant: "default"
+description: "Model testing with Snowflake engine"
+discoverable: true
+version: "0.1.0"
+alignment: source_aligned
+domain: "default"
+
+# Optional categorization
+tags: []  # e.g. ["marketing", "saas", "analytics"]
+terms: []  # e.g. ["glossary.data_product", "glossary.business_intelligence"]
+
+users:
+  - username: "example"
+    github_username: "example"
+    email: "example@example.com"
+    type: "MEMBER"
+  - username: "owner"
+    github_username: "owner"
+    email: "owner@example.com"
+    type: "OWNER"
+
+# notification_targets:
+#   - type: console
+#     notify_on:
+#       - apply_start
+#       - apply_end
+#       - run_start
+#       - run_end
+#       - migration_start
+#       - migration_end
+#       - apply_failure
+#       - run_failure
+#       - audit_failure
+#       - migration_failure
+#       - plan_change
+#       - dq_start
+#       - dq_end
+
+# --- Gateway Connection ---
+gateways:
+  snowflake:
+    connection:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE') }}"
+      concurrent_tasks: 2 
+
+    # State sync - use DuckDB by default for local projects
+    state_connection:
+      type: duckdb
+      database: ./.state.db
+
+model_defaults:
+  dialect: snowflake
+  start: 2026-08-04 # Start date for backfill history
+  cron: '@daily'    # Run models daily at 12am UTC (can override per model)
+
+# --- Linting Rules ---
+# Enforce standards for your team
+linter:
+  enabled: true
+  rules:
+    - ambiguousorinvalidcolumn
+    - invalidselectstarexpansion
+    - noambiguousprojections
+
+ignore_patterns:
+  - "*-deploy.yaml"

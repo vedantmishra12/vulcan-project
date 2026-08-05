@@ -1,0 +1,94 @@
+name: "model-kind"
+display_name: "Human Friendly Name"
+tenant: "default"
+description: "model-kind Vulcan project."
+discoverable: true
+version: "0.1.0"
+alignment: source_aligned
+domain: "default"
+
+# Optional categorization
+tags: []  # e.g. ["marketing", "saas", "analytics"]
+terms: []  # e.g. ["glossary.data_product", "glossary.business_intelligence"]
+
+users:
+  - username: "example"
+    github_username: "example"
+    email: "example@example.com"
+    type: "MEMBER"
+  - username: "owner"
+    github_username: "owner"
+    email: "owner@example.com"
+    type: "OWNER"
+
+# notification_targets:
+#   - type: console
+#     notify_on:
+#       - apply_start
+#       - apply_end
+#       - run_start
+#       - run_end
+#       - migration_start
+#       - migration_end
+#       - apply_failure
+#       - run_failure
+#       - audit_failure
+#       - migration_failure
+#       - plan_change
+#       - dq_start
+#       - dq_end
+
+# --- Gateway Connection ---
+gateways:
+  snowflake:
+    connection:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE') }}"
+      authenticator: "{{ env_var('SNOWFLAKE_AUTHENTICATOR', 'snowflake') }}"
+      concurrent_tasks: 2
+ 
+
+    # State sync - use DuckDB by default for local projects
+    state_connection:
+      type: duckdb
+      database: ./.state.db
+
+model_defaults:
+  dialect: snowflake
+  start: 2026-07-30 # Start date for backfill history
+  cron: '@daily'    # Run models daily at 12am UTC (can override per model)
+
+# --- Linting Rules ---
+# Enforce standards for your team
+linter:
+  enabled: true
+  rules:
+    - ambiguousorinvalidcolumn
+    - invalidselectstarexpansion
+    - noambiguousprojections
+
+ignore_patterns:
+  - "*-deploy.yaml"
+
+# FLOW: Minimal prompts, automatic changes, summary output
+
+plan:
+  no_diff: true             # Hide detailed text differences for changed models
+  no_prompts: true          # No interactive prompts
+  auto_apply: true          # Apply changes automatically
+
+# --- Optional: Set a default target environment ---
+# This is intended for local development to prevent users from accidentally applying plans to the prod environment.
+# It is a development only config and should NOT be committed to your git repo.
+
+# Uncomment the following line to use a default target environment derived from the logged in user's name.
+# default_target_environment: dev_{{ user() }}
+
+# Example usage:
+# vulcan plan            # Automatically resolves to: vulcan plan dev_yourname
+# vulcan plan prod       # Specify `prod` to apply changes to production

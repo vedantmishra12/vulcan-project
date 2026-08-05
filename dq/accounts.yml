@@ -1,0 +1,38 @@
+kind: dq
+name: accounts_quality
+depends_on: customerintelligence.accounts
+
+rules:
+  # ---- Completeness ----
+  - missing_count(account_id) = 0:
+      name: account_id_required
+      dimension: completeness
+      description: "Every row must have an account_id"
+
+  - missing_percent(cust_id) = 5:
+      name: cust_id_required
+      dimension: completeness
+      description: "cust_id should not be null."
+
+  - row_count > 0:
+      name: accounts_present
+      dimension: completeness
+      description: "Accounts model must have at least one row"
+
+  # ---- Validity ----
+ 
+  - failed rows:
+      name: negative_total_balance
+      dimension: validity
+      fail query: |
+        SELECT account_id, total_balance
+        FROM customerintelligence.accounts
+        WHERE total_balance < 0
+      samples limit: 10
+
+  # ---- Uniqueness ----
+  - duplicate_count(account_id) = 0:
+      name: unique_account_id
+      dimension: uniqueness
+      description: "account_id must be unique"
+

@@ -1,0 +1,60 @@
+kind: dq
+name: fraudtransaction_quality
+depends_on: customerintelligence.fraudtransaction
+
+rules:
+  # ---- Completeness ----
+  - missing_count(alert_id) = 0:
+      name: alert_id_required
+      dimension: completeness
+      description: "Every alert row must have an alert_id"
+
+  - missing_percent(risk_score) < 5:
+      name: risk_score_mostly_complete
+      dimension: completeness
+      description: "risk_score may be missing in fewer than 5% of alerts"
+
+  - missing_percent(received_timestamp) < 1:
+      name: received_timestamp_required
+      dimension: completeness
+      description: "received_timestamp must be present for at least 99% of alerts"
+
+  - row_count > 0:
+      name: alerts_present
+      dimension: completeness
+      description: "Fraudtransaction model must have at least one row"
+
+  # ---- Validity ----
+  - failed rows:
+      name: out_of_range_risk_score
+      dimension: validity
+      fail query: |
+        SELECT alert_id, risk_score
+        FROM customerintelligence.fraudtransaction
+        WHERE risk_score IS NOT NULL
+          AND (risk_score < 0 OR risk_score > 100)
+      samples limit: 10
+
+  - failed rows:
+      name: negative_amount_at_risk
+      dimension: validity
+      fail query: |
+        SELECT alert_id, amount_at_risk
+        FROM customerintelligence.fraudtransaction
+        WHERE amount_at_risk < 0
+      samples limit: 10
+
+  # ---- Uniqueness ----
+  - duplicate_count(alert_id) = 0:
+      name: unique_alert_id
+      dimension: uniqueness
+      description: "alert_id must be unique"
+
+  - duplicate_count(transaction_id, alert_id) = 0:
+      name: unique_transaction_alert_pair
+      dimension: uniqueness
+      description: "transaction_id + alert_id must be unique"
+
+
+
+ 

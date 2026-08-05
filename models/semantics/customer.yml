@@ -1,0 +1,47 @@
+kind: semantic
+name: customer
+depends_on: customerintelligence.customer
+description: Customer profile with KYC and NDPR consent dimensions
+
+dimensions:
+  - customer_id
+  - name
+  - email
+  - phone
+  - address
+  - account_status
+  - tier
+  - kyc_date
+  - ndpr_consent
+
+measures:
+  - name: total_customers
+    type: count
+    expression: "{customer.customer_id}"
+    description: Total registered customers
+
+  - name: kyc_completed_count
+    type: count
+    expression: "{customer.customer_id}"
+    filters:
+      - "{customer.kyc_date} IS NOT NULL"
+    description: Customers who completed KYC
+
+  - name: ndpr_consent_count
+    type: count
+    expression: "{customer.customer_id}"
+    filters:
+      - "{customer.ndpr_consent} = TRUE"
+    description: Customers who granted NDPR consent
+
+  - name: active_customer_count
+    type: count
+    expression: "{customer.customer_id}"
+    filters:
+      - "{customer.account_status} = 'ACTIVE'"
+    description: Active registered customers
+
+
+
+
+   

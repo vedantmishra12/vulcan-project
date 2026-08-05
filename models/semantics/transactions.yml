@@ -1,0 +1,81 @@
+kind: semantic
+name: transactions
+depends_on: customerintelligence.transactions
+description: Customer transaction events with channel, merchant, and risk metrics
+
+dimensions:
+  - transaction_id
+  - account_id
+  - customer_id
+  - amount
+  - channel
+  - device_type
+  - direction
+  - geolocation
+  - merchant
+  - merchant_category
+  - status
+  - is_flagged
+  - risk_score
+  - risk_level
+  - risk_reasons
+  - transaction_timestamp
+
+measures:
+  - name: total_transactions
+    type: count
+    expression: "{transactions.transaction_id}"
+    description: Total number of transactions
+
+  - name: total_amount
+    type: sum
+    expression: "{transactions.amount}"
+    description: Sum of transaction amounts
+
+  - name: total_outflow_amount
+    type: sum
+    expression: "{transactions.amount}"
+    filters:
+      - "{transactions.direction} = 'OUTBOUND'"
+    description: Total debit/outbound transaction volume
+
+  - name: total_inflow_amount
+    type: sum
+    expression: "{transactions.amount}"
+    filters:
+      - "{transactions.direction} = 'INBOUND'"
+    description: Total credit/inbound transaction volume
+
+  - name: avg_transaction_amount
+    type: avg
+    expression: "{transactions.amount}"
+    description: Average transaction amount
+
+  - name: flagged_transactions
+    type: count
+    expression: "{transactions.transaction_id}"
+    filters:
+      - "{transactions.is_flagged} = TRUE"
+    description: Number of transactions flagged as suspicious
+
+  - name: avg_risk_score
+    type: avg
+    expression: "{transactions.risk_score}"
+    description: Average risk score across transactions
+
+  - name: max_risk_score
+    type: max
+    expression: "{transactions.risk_score}"
+    description: Maximum risk score observed
+
+
+joins:
+  - name: customer
+    type: many_to_one
+    expression: "{transactions.customer_id} = {customer.customer_id}"
+  
+
+  - name: accounts
+    type: many_to_one
+    expression: "{transactions.account_id} = {accounts.account_id}"
+    

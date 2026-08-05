@@ -1,1 +1,0 @@
-2026-08-05 15:11:39,237 - MainThread - vulcan.core.prometheus - INFO - Core Prometheus collecting in-process only (pushgateway_url empty=True, start_pusher=True, tenant=default, data_product=customer-intelligence, version=0.1.0) (__init__.py:17)

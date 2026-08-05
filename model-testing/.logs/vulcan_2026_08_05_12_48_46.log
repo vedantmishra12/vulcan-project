@@ -1,4 +1,0 @@
-2026-08-05 12:48:46,126 - MainThread - vulcan.core.prometheus - INFO - Core Prometheus collecting in-process only (pushgateway_url empty=True, start_pusher=True, tenant=default, data_product=model-testing, version=0.1.0) (__init__.py:17)
-2026-08-05 12:48:46,234 - MainThread - vulcan.core.config.connection - INFO - Creating new DuckDB adapter for data files: {'./.state.db'} (connection.py:255)
-2026-08-05 12:48:46,249 - MainThread - vulcan.core.console - WARNING - The duckdb (./.state.db) engine is not recommended for storing Vulcan state in production deployments. (console.py:628)
-2026-08-05 12:48:46,337 - MainThread - vulcan.core.config.connection - INFO - Creating new DuckDB adapter for in-memory database (connection.py:256)
